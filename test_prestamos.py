@@ -10,7 +10,7 @@ from datetime import date
 
 import pytest
 
-from prestamos import devolver, dias_de_atraso, prestar
+from prestamos import calcular_multa, devolver, dias_de_atraso, prestar
 
 HOY = date(2026, 11, 2)
 
@@ -140,3 +140,31 @@ def test_devolver_ya_devuelto_conserva_la_fecha_original():
         devolver([elegido], 8, HOY)
 
     assert elegido["devuelto"] == primera_fecha
+
+
+
+
+def test_calcular_multa_prestamo_sin_devolver_da_error():
+    elegido = prestamo(8, "L2", "Juan")
+
+    with pytest.raises(ValueError, match=r"^El préstamo 8 no ha sido devuelto$"):
+        calcular_multa(elegido)
+
+
+@pytest.mark.parametrize(("dias", "centimos"), [
+    (-1, 0),
+    (0, 0),
+    (1, 50),
+    (4, 200),
+    (19, 950),
+    (20, 1000),
+    (21, 1000),
+])
+def test_calcular_multa_por_dias_de_atraso(dias, centimos):
+    elegido = prestamo(8, "L2", "Juan")
+    elegido["devuelto"] = elegido["fecha_limite"] + timedelta(days=dias)
+
+    multa = calcular_multa(elegido)
+
+    assert type(multa) is int
+    assert multa == centimos
