@@ -7,9 +7,10 @@ con el mismo estilo, antes de implementar cada función.
 
 from datetime import date
 
+
 import pytest
 
-from prestamos import dias_de_atraso, prestar
+from prestamos import devolver, dias_de_atraso, prestar
 
 HOY = date(2026, 11, 2)
 
@@ -102,3 +103,40 @@ def test_dias_de_atraso_devuelto_un_dia_antes_es_0():
 
 def test_dias_de_atraso_devuelto_una_semana_antes_es_0():
     assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 3)) == 0
+
+
+
+def test_devolver_guarda_la_fecha_en_el_prestamo_correcto():
+    otro = prestamo(1, "L1", "Ana")
+    elegido = prestamo(8, "L2", "Juan")
+
+    devolver([otro, elegido], 8, HOY)
+
+    assert elegido["devuelto"] == HOY
+    assert otro["devuelto"] is None
+
+
+def test_devolver_retorna_el_prestamo_correcto():
+    otro = prestamo(1, "L1", "Ana")
+    elegido = prestamo(8, "L2", "Juan")
+
+    resultado = devolver([otro, elegido], 8, HOY)
+
+    assert resultado is elegido
+
+
+def test_devolver_id_inexistente_da_error():
+    prestamos = [prestamo(1, "L1", "Ana")]
+
+    with pytest.raises(ValueError, match=r"^No existe el préstamo 8$"):
+        devolver(prestamos, 8, HOY)
+
+
+def test_devolver_ya_devuelto_conserva_la_fecha_original():
+    primera_fecha = date(2026, 11, 1)
+    elegido = prestamo(8, "L2", "Juan", devuelto=primera_fecha)
+
+    with pytest.raises(ValueError, match=r"^El préstamo 8 ya fue devuelto$"):
+        devolver([elegido], 8, HOY)
+
+    assert elegido["devuelto"] == primera_fecha
