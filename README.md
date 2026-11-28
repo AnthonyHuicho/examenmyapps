@@ -127,7 +127,46 @@ git commit -m "feat: devolver"
 
 Repite el ciclo: primero los tests (RED, con su commit), luego la implementación (GREEN, con su commit). Tus tests deben cubrir el caso normal, los errores y los casos límite que indican los docstrings de `calcular_multa` y de las funciones que usa.
 
-Los valores esperados de tus tests salen del **docstring**, no de lo que devuelve el código. Ejecuta `python reporte.py` y revisa la tabla con atención. Si encuentras un error, corrígelo en su origen con un test que lo demuestre primero, haz un commit `fix:` y anótalo en `ai-log.md`.
+> Escribe en `test_prestamos.py` los tests de `calcular_multa`: el caso normal, los errores y los casos límite que indican su docstring y los de las funciones que usa. Los valores esperados deben salir de los docstrings, no de lo que devuelve el código. No modifiques `prestamos.py`.
+
+```
+git add test_prestamos.py
+git commit -m "test: calcular_multa (RED)"
+```
+
+> Implementa `calcular_multa` en `prestamos.py` para que pasen los tests. No modifiques los tests.
+
+```
+git add prestamos.py
+git commit -m "feat: calcular_multa"
+```
+
+Los valores esperados de tus tests salen del **docstring**, no de lo que devuelve el código. Ejecuta `python reporte.py` y revisa la tabla con atención.
+
+### Si encuentras un error en el código provisto
+
+No cambies el test ni compenses el error dentro de otra función: corrígelo en su origen, en este orden.
+
+1. Si tienes cambios sin commit en `prestamos.py`, apártalos con `git stash`.
+2. Pide un test que demuestre el error y comprueba que falla:
+
+   > Escribe en `test_prestamos.py` un test de `<función con el error>` que demuestre este error: `<qué esperabas según el docstring y qué obtuviste>`. No modifiques `prestamos.py`.
+
+   ```
+   git add test_prestamos.py
+   git commit -m "test: <función con el error> (RED)"
+   ```
+
+3. Corrige la función en su origen, comprueba que todo pasa y haz el commit:
+
+   ```
+   git add prestamos.py
+   git commit -m "fix: <qué corregiste>"
+   ```
+
+4. Recupera tus cambios con `git stash pop` y sigue con el ciclo de `calcular_multa`.
+
+Anota el error, cómo lo detectaste y cómo lo corregiste en una entrada de `ai-log.md`.
 
 ## Paso 6 (opcional): `renovar`
 
