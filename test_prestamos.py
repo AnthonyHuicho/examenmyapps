@@ -5,8 +5,7 @@ regla del docstring. Escribe los de devolver(), calcular_multa() y renovar()
 con el mismo estilo, antes de implementar cada función.
 """
 
-from datetime import date
-
+from datetime import date, timedelta
 
 import pytest
 
@@ -168,3 +167,9 @@ def test_calcular_multa_por_dias_de_atraso(dias, centimos):
 
     assert type(multa) is int
     assert multa == centimos
+
+
+@pytest.mark.parametrize(("dias", "esperado"), [(0, 0), (1, 1)])
+def test_dias_de_atraso_en_el_limite_y_al_dia_siguiente(dias, esperado):
+    fecha_devolucion = HOY + timedelta(days=dias)
+    assert dias_de_atraso(HOY, fecha_devolucion) == esperado
