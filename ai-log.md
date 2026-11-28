@@ -20,15 +20,17 @@ Copia este bloque para cada entrada nueva:
 
 ## Ejemplo
 
-### Entrada 1
+### Entrada 1 — Memoria del proyecto (28/11/2026)
 
-- **Fecha:** el día del laboratorio
-- **Paso del laboratorio:** memoria del proyecto (`/init`)
-- **Prompt clave (literal):**
-  > /init
-- **Qué propuso el agente:** creó `AGENTS.md` con un resumen del proyecto, cómo ejecutarlo y una descripción de los archivos.
-- **Decisión:** ajustado. Quité la descripción archivo por archivo, porque el agente la puede deducir leyendo el código. Agregué lo que no puede adivinar: que `catalogo.py` y `reporte.py` no se modifican, que los mensajes de error deben ser exactamente los del docstring y que nunca se cambia un test solo para que pase.
-- **Cómo lo verifiqué:** leí el archivo completo antes de guardarlo y comprobé que los comandos que menciona funcionan: `python -m pytest` pasa los tests que vienen con el proyecto y `python reporte.py` muestra la tabla.
+**Prompt literal**
+> tu seras mi agente
+
+**Propuesta del agente.** Codex propuso crear AGENTS.md desde PowerShell después de que Windows no reconociera el comando opencode.
+
+**Decisión.** Elegí continuar con Codex. Conservé la regla de guardar el RED antes del GREEN porque quiero que el historial muestre que cada test falló antes de implementar la función.
+
+**Verificación.** Ejecuté `py -m pytest` y obtuve `10 passed in 0.06s`. Con `py reporte.py` vi las columnas pendientes. Después ejecuté `Get-Content -Encoding utf8 AGENTS.md` y revisé las reglas guardadas.
+
 
 ## Declaración de uso de IA
 
