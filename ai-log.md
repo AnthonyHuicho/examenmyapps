@@ -32,6 +32,17 @@ Copia este bloque para cada entrada nueva:
 **Verificación.** Ejecuté `py -m pytest` y obtuve `10 passed in 0.06s`. Con `py reporte.py` vi las columnas pendientes. Después ejecuté `Get-Content -Encoding utf8 AGENTS.md` y revisé las reglas guardadas.
 
 
+### Entrada 2 — Revisión del plan TDD (28/11/2026)
+
+**Prompt clave (literal)**
+
+> Propón un plan sin código para implementar `devolver` y `calcular_multa` con TDD, una función a la vez. Indica qué probarías para cada regla del docstring, incluidos los casos límite, y en qué orden harías los commits RED y GREEN. Espera mi revisión antes de implementar.
+
+**Qué propuso el agente.** Empezar con los tests de `devolver`, guardar el RED e implementar la función para llegar a GREEN. Después, repetir el ciclo con `calcular_multa`, cubriendo el préstamo activo, los días de atraso y el tope de 1000 céntimos.
+
+**Decisión.** Acepto empezar por `devolver`. Quiero comprobar por separado que guarda la fecha y que retorna el préstamo correcto, porque la función podría guardar el cambio y aun así devolver `None`. Para la multa, acepto probar 19, 20 y 21 días porque permiten verificar cuándo se alcanza el máximo y que el importe deja de crecer.
+
+**Cómo lo verifiqué.** Revisé que el plan incluyera los dos errores de `devolver`. Para el tope de la multa, comprobé los valores esperados: a 50 céntimos por día, 19 días dan 950 céntimos, 20 dan 1000 y 21 siguen dando 1000 por el máximo establecido.
 ## Declaración de uso de IA
 
 Completa esta sección al final del examen:
